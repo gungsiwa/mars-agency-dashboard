@@ -1,177 +1,47 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MARS AGENCY - VJ Activity Dashboard</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Prompt:wght@300;400;500;600;700&family=Kanit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Prompt:wght@300;400;500;600;700&family=Kanit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <style>
-        
         /* เพิ่มโค้ดบังคับนี้ไว้ด้านบนสุดในแท็ก <style> ของไฟล์ index.html */
-.main-podium-column .user-rainbow-text,
-.lb-table .user-rainbow-text {
-    background: linear-gradient(90deg, #ff007f, #ff7f00, #ffcc00, #00ff7f, #00ccff, #7f00ff, #ff007f) !important;
-    background-size: 300% 100% !important;
-    -webkit-background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    color: transparent !important;
-    font-weight: 800 !important;
-    animation: rainbow-shift 3s linear infinite !important;
-    display: inline-block !important;
-}
+        .main-podium-column .user-rainbow-text,
+        .lb-table .user-rainbow-text {
+            background: linear-gradient(90deg, #ff007f, #ff7f00, #ffcc00, #00ff7f, #00ccff, #7f00ff, #ff007f) !important;
+            background-size: 300% 100% !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            color: transparent !important;
+            font-weight: 800 !important;
+            animation: rainbow-shift 3s linear infinite !important;
+            display: inline-block !important;
+        }
 
         @keyframes rainbow-shift {
-            0% { background-position: 50% 0%; }
-            100% { background-position: 100% 50%; }
-        }
+            0% {
+                background-position: 50% 0%;
+            }
 
-        /* 🌸 ปรับแต่งกระดาน Leaderboard ในหน้าหลัก */
-        .leaderboard-widget.glass-panel {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            border: 3px solid #f472b6;
-            border-radius: 24px;
-            padding: 16px;
-            box-shadow: 0 10px 25px rgba(244, 114, 182, 0.12);
-            color: #475569;
-        }
-
-        .leaderboard-widget h3 {
-            text-align: center;
-            font-family: 'Kanit', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: #db2777;
-            margin-bottom: 16px;
-            text-shadow: 0 1px 2px rgba(219, 39, 119, 0.1);
-        }
-
-        /* โพเดียมอันดับ 1-3 */
-        .main-podium-section {
-            display: flex;
-            justify-content: center;
-            align-items: flex-end;
-            gap: 8px;
-            margin-bottom: 16px;
-            padding-bottom: 12px;
-            border-bottom: 2px dashed #fbcfe8;
-            min-height: 190px;
-        }
-
-        .podium-column {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 32%;
-        }
-
-        .player-info-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1px;
-            margin-bottom: 6px;
-            width: 100%;
-            text-align: center;
-            font-family: 'Kanit', sans-serif;
-        }
-
-        .podium-medal { font-size: 22px; line-height: 1; margin-bottom: 2px; }
-        .podium-name { 
-            font-size: 0.78rem; 
-            font-weight: 700; 
-            color: #1e293b; 
-            white-space: nowrap; 
-            overflow: hidden; 
-            text-overflow: ellipsis; 
-            width: 100%; 
-        }
-        .podium-info { font-size: 0.68rem; color: #ec4899; font-weight: 600; white-space: nowrap; }
-        .podium-stat { font-size: 0.62rem; color: #64748b; white-space: nowrap; }
-
-        .pedestal-base {
-            width: 100%;
-            border-radius: 12px 12px 8px 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Kanit', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 800;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            border: 2px solid;
-            color: #ffffff;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
-        }
-
-        .podium-column.rank-1 .pedestal-base {
-            height: 75px;
-            background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
-            border-color: #d97706;
-        }
-
-        .podium-column.rank-2 .pedestal-base {
-            height: 55px;
-            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-            border-color: #0369a1;
-        }
-
-        .podium-column.rank-3 .pedestal-base {
-            height: 40px;
-            background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
-            border-color: #c2410c;
-        }
-
-        /* ตารางอันดับด้านล่าง (กระชับ 1 บรรทัด) */
-        .lb-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-family: 'Kanit', sans-serif;
-            font-size: 0.7rem; 
-        }
-
-        .lb-table th {
-            background: #fce7f3;
-            color: #be185d;
-            font-weight: 700;
-            padding: 5px 3px;
-            text-align: center;
-            white-space: nowrap;
-        }
-        .lb-table th:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
-        .lb-table th:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
-
-        .lb-table td {
-            padding: 4px 3px;
-            text-align: center;
-            border-bottom: 1px solid #f1f5f9;
-            color: #334155;
-            font-weight: 500;
-            white-space: nowrap;
-        }
-        .lb-table td:nth-child(2) { 
-            text-align: left; 
-            font-weight: 600; 
-            color: #1e293b; 
-            max-width: 110px; 
-            overflow: hidden; 
-            text-overflow: ellipsis; 
-        }
-        .lb-table td:nth-child(1) { color: #db2777; font-weight: 800; width: 22px; }
-
-        .lb-table tr:hover td {
-            background: #fdf2f8;
+            100% {
+                background-position: 100% 50%;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <div class="space-bg"></div>
     <div class="stars-container"></div>
 
     <div class="dashboard-layout">
-        
+
         <button class="mobile-menu-toggle" onclick="toggleSidebar()">
             <span>☰</span> เมนูสังกัด
         </button>
@@ -183,32 +53,42 @@
             <button class="close-menu-btn" onclick="toggleSidebar()">✕ ปิด</button>
             <div class="brand-box">
                 <div class="brand-logo" style="overflow: hidden; border-radius: 50%;">
-                    <video src="marslogo.mp4" autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"></video>
-                    <img src="marslogo.png" alt="MARS Logo" style="display: none; width: 100%; height: 100%; object-fit: cover;" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'65\' height=\'65\'><rect width=\'65\' height=\'65\' fill=\'%23000\'/><text x=\'50%\' y=\'50%\' font-size=\'14\' fill=\'%23f59e0b\' text-anchor=\'middle\' dominant-baseline=\'central\'>MARS</text></svg>';">
+                    <video src="marslogo.mp4" autoplay loop muted playsinline
+                        style="width: 100%; height: 100%; object-fit: cover;"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"></video>
+                    <img src="marslogo.png" alt="MARS Logo"
+                        style="display: none; width: 100%; height: 100%; object-fit: cover;"
+                        onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'65\' height=\'65\'><rect width=\'65\' height=\'65\' fill=\'%23000\'/><text x=\'50%\' y=\'50%\' font-size=\'14\' fill=\'%23f59e0b\' text-anchor=\'middle\' dominant-baseline=\'central\'>MARS</text></svg>';">
                 </div>
                 <h1>MARS AGENCY</h1>
                 <p>VJ Status & Activity Hub</p>
             </div>
 
             <nav class="nav-menu">
-                <button class="tab-btn nav-btn active" id="tab-today" onclick="switchTab('today', event); toggleSidebar();">📅 กิจกรรมวันนี้</button>
-                <button class="tab-btn nav-btn" id="tab-archive" onclick="switchTab('archive', event); toggleSidebar();">📂 กิจกรรมย้อนหลัง</button>
+                <button class="tab-btn nav-btn active" id="tab-today"
+                    onclick="switchTab('today', event); toggleSidebar();">📅 กิจกรรมวันนี้</button>
+                <button class="tab-btn nav-btn" id="tab-archive"
+                    onclick="switchTab('archive', event); toggleSidebar();">📂 กิจกรรมย้อนหลัง</button>
                 <a href="bonus-view.html" class="nav-btn">📊 รายได้และโบนัสวีเจ</a>
-                <a href="game.html" class="nav-btn">🎮 มินิเกมจับคู่ VJ <span style="font-size: 10px; background: #3b82f6; padding: 1px 5px; border-radius: 4px; margin-left: auto; color:#fff;">New</span></a>
-                
-                <a href="announcements.html" id="sidebarAnnouncementShortcut" class="nav-btn" style="display: none; align-items: center; gap: 8px;">
-                    📢 <span id="sidebarAnnouncementTitle" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">ประกาศและกิจกรรม</span>
+                <a href="game.html" class="nav-btn">🎮 มินิเกมจับคู่ VJ <span
+                        style="font-size: 10px; background: #3b82f6; padding: 1px 5px; border-radius: 4px; margin-left: auto; color:#fff;">New</span></a>
+
+                <a href="announcements.html" id="sidebarAnnouncementShortcut" class="nav-btn"
+                    style="display: none; align-items: center; gap: 8px;">
+                    📢 <span id="sidebarAnnouncementTitle"
+                        style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">ประกาศและกิจกรรม</span>
                 </a>
             </nav>
         </aside>
 
         <!-- ================= 2. MAIN CONTENT ================= -->
         <main class="main-content">
-            
+
             <div id="noticeBannerContainer"></div>
 
             <div class="hero-team-banner">
-                <img src="herobanner.jpg" alt="MARS Agency Team" onerror="this.src='https://via.placeholder.com/800x280/1e293b/f59e0b?text=MARS+AGENCY+TEAM';">
+                <img src="herobanner.jpg" alt="MARS Agency Team"
+                    onerror="this.src='https://via.placeholder.com/800x280/1e293b/f59e0b?text=MARS+AGENCY+TEAM';">
                 <div class="hero-overlay">
                     <div class="hero-title">
                         <h2>MARS AGENCY COMMUNITY</h2>
@@ -219,18 +99,23 @@
 
             <div class="control-bar">
                 <div class="dashboard-tabs">
-                    <button class="tab-btn active" id="tab-today-bar" onclick="switchTab('today', event)">วันนี้</button>
+                    <button class="tab-btn active" id="tab-today-bar"
+                        onclick="switchTab('today', event)">วันนี้</button>
                     <button class="tab-btn" id="tab-archive-bar" onclick="switchTab('archive', event)">ย้อนหลัง</button>
                 </div>
                 <div class="search-box">
-                    <input type="text" id="searchInput" placeholder="🔍 ค้นหาชื่อ VJ, Bigo ID หรือคู่แข่ง..." autocomplete="off">
+                    <input type="text" id="searchInput" placeholder="🔍 ค้นหาชื่อ VJ, Bigo ID หรือคู่แข่ง..."
+                        autocomplete="off">
                 </div>
             </div>
 
-            <div class="last-updated-box" id="lastUpdatedBox" style="font-size: 11px; color: var(--text-muted); padding-left: 4px;">อัปเดตล่าสุด: กำลังโหลด...</div>
+            <div class="last-updated-box" id="lastUpdatedBox"
+                style="font-size: 11px; color: var(--text-muted); padding-left: 4px;">อัปเดตล่าสุด: กำลังโหลด...</div>
 
             <div class="card-list pk-card-list" id="cardList">
-                <div class="loading-text" style="grid-column: span 2; text-align: center; color: var(--text-muted); padding: 30px;">กำลังโหลดข้อมูลจากระบบ... ⏳</div>
+                <div class="loading-text"
+                    style="grid-column: span 2; text-align: center; color: var(--text-muted); padding: 30px;">
+                    กำลังโหลดข้อมูลจากระบบ... ⏳</div>
             </div>
 
             <div id="flashEventContainer" style="margin-top: 15px; width: 100%;"></div>
@@ -249,33 +134,36 @@
                 <a href="bonus-view.html" class="bonus-animated-card">
                     <div class="bonus-card-pattern"></div>
                     <span class="bonus-badge">เอกสารสังกัด</span>
-                        <div class="bonus-icon-wrapper">
+                    <div class="bonus-icon-wrapper">
                         <div class="bonus-chart-container">
-                        <div class="bonus-bar bonus-bar-1"></div>
-                        <div class="bonus-bar bonus-bar-2"></div>
-                        <div class="bonus-bar bonus-bar-3"></div>
-                        <div class="bonus-bar bonus-bar-4"></div>
-                        <div class="bonus-bar bonus-bar-5"></div>
+                            <div class="bonus-bar bonus-bar-1"></div>
+                            <div class="bonus-bar bonus-bar-2"></div>
+                            <div class="bonus-bar bonus-bar-3"></div>
+                            <div class="bonus-bar bonus-bar-4"></div>
+                            <div class="bonus-bar bonus-bar-5"></div>
+                        </div>
                     </div>
-                </div>
                     <div class="bonus-title">รายได้และโบนัส VJ</div>
                     <div class="bonus-action-btn">รายละเอียด</div>
                 </a>
 
                 <!-- การ์ดแต้มสังกัด (คลิกเปิด Modal) -->
-            <div class="bonus-animated-card points-card" onclick="openAgencyPointsModal()" style="cursor: pointer;">
-                <div class="bonus-card-pattern"></div>
-                <span class="bonus-badge" style="background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #1e40af;">แต้มสังกัด</span>
-                <div class="bonus-icon-wrapper" style="background: linear-gradient(135deg, #eff6ff, #dbeafe);">
-                    <span style="font-size: 22px;">💎</span>
+                <div class="bonus-animated-card points-card" onclick="openAgencyPointsModal()" style="cursor: pointer;">
+                    <div class="bonus-card-pattern"></div>
+                    <span class="bonus-badge"
+                        style="background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #1e40af;">แต้มสังกัด</span>
+                    <div class="bonus-icon-wrapper" style="background: linear-gradient(135deg, #eff6ff, #dbeafe);">
+                        <span style="font-size: 22px;">💎</span>
+                    </div>
+                    <div class="bonus-title">แต้มคงเหลือ</div>
+                    <div class="agency-points-value">กำลังโหลด...</div>
+                    <div class="bonus-action-btn" style="background: linear-gradient(135deg, #2563eb, #1d4ed8);">
+                        รายละเอียด</div>
                 </div>
-                <div class="bonus-title">แต้มคงเหลือ</div>
-                <div class="agency-points-value">กำลังโหลด...</div>
-                <div class="bonus-action-btn" style="background: linear-gradient(135deg, #2563eb, #1d4ed8);">รายละเอียด</div>
-            </div>
 
                 <a href="game.html" class="shortcut-card-item image-card">
-                    <img src="images/picture.png" alt="เกมจับคู่ VJ" onerror="this.src='https://via.placeholder.com/300x450/1e293b/38bdf8?text=VJ+Match+Game';">
+                    <img src="images/picture.png" alt="เกมจับคู่ VJ"
+                        onerror="this.src='https://via.placeholder.com/300x450/1e293b/38bdf8?text=VJ+Match+Game';">
                 </a>
             </div>
 
@@ -284,69 +172,60 @@
         <!-- ================= 3. SIDEBAR RIGHT ================= -->
         <aside class="sidebar-right">
 
-            <div class="banner-slider-container glass-panel" style="padding: 0; margin: 0; overflow: hidden; position: relative;">
-                <div class="banner-slider-track" id="bannerSliderTrack" style="display: flex; transition: transform 0.5s ease-in-out; width: 100%; height: 160px;"></div>
-                <div class="banner-dots" style="position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 2;" id="bannerDots"></div>
+            <div class="banner-slider-container glass-panel"
+                style="padding: 0; margin: 0; overflow: hidden; position: relative;">
+                <div class="banner-slider-track" id="bannerSliderTrack"
+                    style="display: flex; transition: transform 0.5s ease-in-out; width: 100%; height: 160px;"></div>
+                <div class="banner-dots"
+                    style="position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 2;"
+                    id="bannerDots"></div>
             </div>
 
             <div class="glass-panel" style="padding: 14px;">
-                <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 6px;">📌 ลิงก์และช่องทางสำคัญ</div>
+                <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 6px;">📌 ลิงก์และช่องทางสำคัญ
+                </div>
                 <div class="links-grid" id="externalLinksContainer">
-                    <div style="font-size: 11.5px; color: var(--text-muted); text-align: center; padding: 5px; grid-column: span 2;">กำลังโหลดลิงก์...</div>
+                    <div
+                        style="font-size: 11.5px; color: var(--text-muted); text-align: center; padding: 5px; grid-column: span 2;">
+                        กำลังโหลดลิงก์...</div>
                 </div>
             </div>
 
             <div class="shortcut-cards-grid mobile-shortcut-grid">
                 <a href="bonus-view.html" class="bonus-animated-card">
-    <div class="bonus-card-pattern"></div>
-    <span class="bonus-badge">เอกสารสังกัด</span>
-    <div class="bonus-icon-wrapper">
-        <div class="bonus-chart-container">
-            <div class="bonus-bar bonus-bar-1"></div>
-            <div class="bonus-bar bonus-bar-2"></div>
-            <div class="bonus-bar bonus-bar-3"></div>
-            <div class="bonus-bar bonus-bar-4"></div>
-            <div class="bonus-bar bonus-bar-5"></div>
-        </div>
-    </div>
-    <div class="bonus-title">รายได้และโบนัส VJ</div>
-    <div class="bonus-action-btn">รายละเอียด</div>
-</a>
+                    <div class="bonus-card-pattern"></div>
+                    <span class="bonus-badge">เอกสารสังกัด</span>
+                    <div class="bonus-icon-wrapper">
+                        <div class="bonus-chart-container">
+                            <div class="bonus-bar bonus-bar-1"></div>
+                            <div class="bonus-bar bonus-bar-2"></div>
+                            <div class="bonus-bar bonus-bar-3"></div>
+                            <div class="bonus-bar bonus-bar-4"></div>
+                            <div class="bonus-bar bonus-bar-5"></div>
+                        </div>
+                    </div>
+                    <div class="bonus-title">รายได้และโบนัส VJ</div>
+                    <div class="bonus-action-btn">รายละเอียด</div>
+                </a>
 
-<!-- การ์ดแต้มสังกัด (คลิกเปิด Modal) -->
-<div class="bonus-animated-card points-card" onclick="openAgencyPointsModal()" style="cursor: pointer;">
-    <div class="bonus-card-pattern"></div>
-    <span class="bonus-badge" style="background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #1e40af;">แต้มสังกัด</span>
-    <div class="bonus-icon-wrapper" style="background: linear-gradient(135deg, #eff6ff, #dbeafe);">
-        <span style="font-size: 22px;">💎</span>
-    </div>
-    <div class="bonus-title">แต้มคงเหลือ</div>
-    <div class="agency-points-value">กำลังโหลด...</div>
-    <div class="bonus-action-btn" style="background: linear-gradient(135deg, #2563eb, #1d4ed8);">รายละเอียด</div>
-</div>
+                <!-- การ์ดแต้มสังกัด (คลิกเปิด Modal) -->
+                <div class="bonus-animated-card points-card" onclick="openAgencyPointsModal()" style="cursor: pointer;">
+                    <div class="bonus-card-pattern"></div>
+                    <span class="bonus-badge"
+                        style="background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #1e40af;">แต้มสังกัด</span>
+                    <div class="bonus-icon-wrapper" style="background: linear-gradient(135deg, #eff6ff, #dbeafe);">
+                        <span style="font-size: 22px;">💎</span>
+                    </div>
+                    <div class="bonus-title">แต้มคงเหลือ</div>
+                    <div class="agency-points-value">กำลังโหลด...</div>
+                    <div class="bonus-action-btn" style="background: linear-gradient(135deg, #2563eb, #1d4ed8);">
+                        รายละเอียด</div>
+                </div>
 
-<a href="game.html" class="shortcut-card-item image-card">
-    <img src="images/picture.png" alt="เกมจับคู่ VJ" onerror="this.src='https://via.placeholder.com/300x450/1e293b/38bdf8?text=VJ+Match+Game';">
-</a>
-</div>
-
-            <!-- 🏆 กระดาน Leaderboard หน้าหลัก -->
-            <div class="leaderboard-widget glass-panel">
-                <h3>🏆 ท็อปแรงค์เกมจับคู่ VJ</h3>
-                <div class="main-podium-section" id="mainPodiumContainer"></div>
-                <table class="lb-table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>ผู้เล่น</th>
-                            <th>เลเวล</th>
-                            <th>เวลา</th>
-                        </tr>
-                    </thead>
-                    <tbody id="leaderboardBody">
-                        <tr><td colspan="4" style="color: var(--text-muted); text-align: center;">กำลังโหลด...</td></tr>
-                    </tbody>
-                </table>
+                <a href="game.html" class="shortcut-card-item image-card">
+                    <img src="images/picture.png" alt="เกมจับคู่ VJ"
+                        onerror="this.src='https://via.placeholder.com/300x450/1e293b/38bdf8?text=VJ+Match+Game';">
+                </a>
             </div>
 
         </aside>
@@ -358,97 +237,100 @@
     </a>
 
     <footer class="site-footer-admin">
-        © 2026 <span id="secret-admin-trigger" class="admin-trigger-text" title="System Portal">MARS Agency</span>. All rights reserved.
+        © 2026 <span id="secret-admin-trigger" class="admin-trigger-text" title="System Portal">MARS Agency</span>. All
+        rights reserved.
     </footer>
 
     <!-- Admin & Modals -->
     <div style="position: fixed; bottom: 20px; left: 20px; z-index: 9999; pointer-events: none;">
-        <div id="admin-menu-popup" style="display: none; position: absolute; bottom: 35px; left: 0; background: #1e1e1e; border: 1px solid #444; border-radius: 10px; padding: 15px; width: 260px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); color: #fff; pointer-events: auto;">
-            <div style="font-size: 13px; color: #aaa; margin-bottom: 10px; border-bottom: 1px solid #333; padding-bottom: 8px;">
+        <div id="admin-menu-popup"
+            style="display: none; position: absolute; bottom: 35px; left: 0; background: #1e1e1e; border: 1px solid #444; border-radius: 10px; padding: 15px; width: 260px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); color: #fff; pointer-events: auto;">
+            <div
+                style="font-size: 13px; color: #aaa; margin-bottom: 10px; border-bottom: 1px solid #333; padding-bottom: 8px;">
                 👤 เข้าสู่ระบบโดย: <span id="admin-logged-user" style="color: #4ade80; font-weight: 600;">Admin</span>
             </div>
-            <button onclick="openAdminManager('banner')" style="width: 100%; padding: 8px 12px; margin-bottom: 8px; background: #2d2d2d; color: #fff; border: 1px solid #555; border-radius: 6px; text-align: left; cursor: pointer; font-size: 13px;">🖼️ จัดการแบนเนอร์ภาพสไลด์</button>
-            <button onclick="openAdminManager('link')" style="width: 100%; padding: 8px 12px; margin-bottom: 8px; background: #2d2d2d; color: #fff; border: 1px solid #555; border-radius: 6px; text-align: left; cursor: pointer; font-size: 13px;">🔗 จัดการลิงก์ภายนอก</button>
-            <button onclick="openAdminManager('notice')" style="width: 100%; padding: 8px 12px; margin-bottom: 8px; background: #2d2d2d; color: #fff; border: 1px solid #555; border-radius: 6px; text-align: left; cursor: pointer; font-size: 13px;">📢 จัดการข้อความแจ้งเตือน</button>
-            <button onclick="openAdminManager('bonus')" style="width: 100%; padding: 8px 12px; margin-bottom: 12px; background: #3b82f6; color: #fff; border: 1px solid #60a5fa; border-radius: 6px; text-align: left; cursor: pointer; font-size: 13px; font-weight: 600;">📝 จัดการหน้ากระดาษเรตโบนัส</button>
-            <button onclick="window.open('mars_management.html', '_blank')" style="width: 100%; padding: 8px 12px; margin-bottom: 8px; background: #ea580c; color: #fff; border: 1px solid #f97316; border-radius: 6px; text-align: left; cursor: pointer; font-size: 13px; font-weight: 600;">📂 ข้อมูลและลิงค์สำคัญ</button>
-            <button onclick="openAdminManager('announcement')" style="width: 100%; padding: 8px 12px; margin-bottom: 8px; background: #8b5cf6; color: #fff; border: 1px solid #a78bfa; border-radius: 6px; text-align: left; cursor: pointer; font-size: 13px; font-weight: 600;">📢 จัดการป๊อปอัพประกาศ/โฆษณา</button>
-            <button id="logout-btn" style="width: 100%; padding: 8px; background: #dc3545; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">ออกจากระบบ</button>
+            <button onclick="openAdminManager('banner')"
+                style="width: 100%; padding: 8px 12px; margin-bottom: 8px; background: #2d2d2d; color: #fff; border: 1px solid #555; border-radius: 6px; text-align: left; cursor: pointer; font-size: 13px;">🖼️
+                จัดการแบนเนอร์ภาพสไลด์</button>
+            <button onclick="openAdminManager('link')"
+                style="width: 100%; padding: 8px 12px; margin-bottom: 8px; background: #2d2d2d; color: #fff; border: 1px solid #555; border-radius: 6px; text-align: left; cursor: pointer; font-size: 13px;">🔗
+                จัดการลิงก์ภายนอก</button>
+            <button onclick="openAdminManager('notice')"
+                style="width: 100%; padding: 8px 12px; margin-bottom: 8px; background: #2d2d2d; color: #fff; border: 1px solid #555; border-radius: 6px; text-align: left; cursor: pointer; font-size: 13px;">📢
+                จัดการข้อความแจ้งเตือน</button>
+            <button onclick="openAdminManager('bonus')"
+                style="width: 100%; padding: 8px 12px; margin-bottom: 12px; background: #3b82f6; color: #fff; border: 1px solid #60a5fa; border-radius: 6px; text-align: left; cursor: pointer; font-size: 13px; font-weight: 600;">📝
+                จัดการหน้ากระดาษเรตโบนัส</button>
+            <button onclick="window.open('mars_management.html', '_blank')"
+                style="width: 100%; padding: 8px 12px; margin-bottom: 8px; background: #ea580c; color: #fff; border: 1px solid #f97316; border-radius: 6px; text-align: left; cursor: pointer; font-size: 13px; font-weight: 600;">📂
+                ข้อมูลและลิงค์สำคัญ</button>
+            <button onclick="openAdminManager('announcement')"
+                style="width: 100%; padding: 8px 12px; margin-bottom: 8px; background: #8b5cf6; color: #fff; border: 1px solid #a78bfa; border-radius: 6px; text-align: left; cursor: pointer; font-size: 13px; font-weight: 600;">📢
+                จัดการป๊อปอัพประกาศ/โฆษณา</button>
+            <button id="logout-btn"
+                style="width: 100%; padding: 8px; background: #dc3545; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">ออกจากระบบ</button>
         </div>
     </div>
 
-    <div id="login-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 10000; justify-content: center; align-items: center;">
-        <div style="background: #1e1e1e; padding: 30px; border-radius: 12px; width: 300px; color: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.5); position: relative; font-family: sans-serif;">
+    <div id="login-modal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 10000; justify-content: center; align-items: center;">
+        <div
+            style="background: #1e1e1e; padding: 30px; border-radius: 12px; width: 300px; color: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.5); position: relative; font-family: sans-serif;">
             <h3 style="margin-top: 0; margin-bottom: 5px;">Admin Login</h3>
             <p style="font-size: 12px; color: #aaa; margin-bottom: 15px;">เข้าสู่ระบบเพื่อจัดการข้อมูล</p>
-            <input type="email" id="admin-email" placeholder="Email" autocomplete="off" style="width: 100%; padding: 10px; margin-bottom: 10px; background: #2a2a2a; border: 1px solid #444; color: #fff; border-radius: 6px; box-sizing: border-box;">
-            <input type="password" id="admin-password" placeholder="Password" autocomplete="new-password" style="width: 100%; padding: 10px; margin-bottom: 15px; background: #2a2a2a; border: 1px solid #444; color: #fff; border-radius: 6px; box-sizing: border-box;">
+            <input type="email" id="admin-email" placeholder="Email" autocomplete="off"
+                style="width: 100%; padding: 10px; margin-bottom: 10px; background: #2a2a2a; border: 1px solid #444; color: #fff; border-radius: 6px; box-sizing: border-box;">
+            <input type="password" id="admin-password" placeholder="Password" autocomplete="new-password"
+                style="width: 100%; padding: 10px; margin-bottom: 15px; background: #2a2a2a; border: 1px solid #444; color: #fff; border-radius: 6px; box-sizing: border-box;">
             <div style="display: flex; justify-content: space-between;">
-                <button id="login-btn" style="background: #4f46e5; color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; width: 48%;">ตกลง</button>
-                <button id="close-modal-btn" style="background: #444; color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; width: 48%;">ยกเลิก</button>
+                <button id="login-btn"
+                    style="background: #4f46e5; color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; width: 48%;">ตกลง</button>
+                <button id="close-modal-btn"
+                    style="background: #444; color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; width: 48%;">ยกเลิก</button>
             </div>
-            <p id="login-error" style="color: #f87171; font-size: 12px; margin-top: 10px; text-align: center; display: none;"></p>
+            <p id="login-error"
+                style="color: #f87171; font-size: 12px; margin-top: 10px; text-align: center; display: none;"></p>
         </div>
     </div>
 
-    <div id="admin-manager-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10001; justify-content: center; align-items: center;">
-        <div style="background: #1e1e1e; padding: 20px; border-radius: 12px; width: 95%; max-width: 1100px; color: #fff; box-shadow: 0 4px 25px rgba(0,0,0,0.7); max-height: 90vh; display: flex; flex-direction: column;">
-            <h3 id="manager-title" style="margin-top: 0; margin-bottom: 12px; font-size: 18px; border-bottom: 1px solid #333; padding-bottom: 8px;">จัดการข้อมูล</h3>
-            <div id="form-fields-container" style="flex-grow: 1; display: flex; flex-direction: column; overflow: hidden;"></div>
+    <div id="admin-manager-modal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10001; justify-content: center; align-items: center;">
+        <div
+            style="background: #1e1e1e; padding: 20px; border-radius: 12px; width: 95%; max-width: 1100px; color: #fff; box-shadow: 0 4px 25px rgba(0,0,0,0.7); max-height: 90vh; display: flex; flex-direction: column;">
+            <h3 id="manager-title"
+                style="margin-top: 0; margin-bottom: 12px; font-size: 18px; border-bottom: 1px solid #333; padding-bottom: 8px;">
+                จัดการข้อมูล</h3>
+            <div id="form-fields-container"
+                style="flex-grow: 1; display: flex; flex-direction: column; overflow: hidden;"></div>
             <div id="manager-list-section" style="margin-top: 10px;">
                 <h4 style="margin: 0 0 8px 0; font-size: 14px; color: #bbb;">📋 รายการปัจจุบัน</h4>
-                <div id="manager-item-list" style="max-height: 150px; overflow-y: auto; margin-bottom: 10px; border: 1px solid #333; border-radius: 6px; padding: 8px; background: #161616;"></div>
+                <div id="manager-item-list"
+                    style="max-height: 150px; overflow-y: auto; margin-bottom: 10px; border: 1px solid #333; border-radius: 6px; padding: 8px; background: #161616;">
+                </div>
             </div>
-            <button id="manager-save-btn" onclick="saveNewItem()" style="width: 100%; padding: 10px; background: #198754; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px;">💾 บันทึกข้อมูล</button>
-            <button onclick="closeAdminManager()" style="width: 100%; padding: 8px; background: #444; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; margin-top: 8px;">✕ ปิดหน้าต่าง</button>
+            <button id="manager-save-btn" onclick="saveNewItem()"
+                style="width: 100%; padding: 10px; background: #198754; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px;">💾
+                บันทึกข้อมูล</button>
+            <button onclick="closeAdminManager()"
+                style="width: 100%; padding: 8px; background: #444; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; margin-top: 8px;">✕
+                ปิดหน้าต่าง</button>
         </div>
     </div>
-    
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="admin.js"></script>
     <script type="module" src="main.js"></script>
 
-    <!-- เชื่อมต่อการดึง Leaderboard ผ่านไฟล์กลาง leaderboard-renderer.js -->
-    <script type="module">
-        import { renderLeaderboard } from './leaderboard-renderer.js';
-
+    <script>
         function toggleSidebar() {
             const sidebar = document.querySelector('.sidebar-left');
             const backdrop = document.querySelector('.sidebar-backdrop');
-            if(sidebar && backdrop) {
+            if (sidebar && backdrop) {
                 sidebar.classList.toggle('active');
                 backdrop.classList.toggle('active');
             }
         }
         window.toggleSidebar = toggleSidebar;
-
-        async function fetchLeaderboardWithUserType() {
-            const SUPABASE_URL = 'https://ngdshyexremewbpnlrae.supabase.co';
-            const SUPABASE_ANON_KEY = 'sb_publishable_NcBG60jTTDqonaFiD1RwKw_etSq5A2o';
-            const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-            try {
-                const { data, error } = await supabaseClient
-                    .from('vj_game_leaderboard')
-                    .select('*')
-                    .order('max_level', { ascending: false })
-                    .order('total_clicks', { ascending: true })
-                    .order('total_time', { ascending: true })
-                    .limit(50);
-
-                if (error) throw error;
-
-                // เรียกใช้ฟังก์ชันกลาง พร้อมส่ง true เพื่อบอกว่าเป็นเลย์เอาต์หน้าหลัก (Lobby)
-                renderLeaderboard(data, 'mainPodiumContainer', 'leaderboardBody', true);
-
-            } catch (err) {
-                console.error('Error fetching leaderboard:', err);
-                const leaderboardBody = document.getElementById('leaderboardBody');
-                if (leaderboardBody) leaderboardBody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#ef4444;">เกิดข้อผิดพลาดในการดึงข้อมูล</td></tr>';
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', fetchLeaderboardWithUserType);
     </script>
 
     <!-- Flash Event Modal -->
@@ -463,62 +345,85 @@
     </div>
 
     <!-- Welcome Popup Modal (หน้าแรก) -->
-    <div id="welcomePopupOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(5px); z-index: 99999; justify-content: center; align-items: center;">
-        <div style="background: #1e293b; border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 16px; width: 90%; max-width: 420px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); color: #fff; position: relative;">
-            <button onclick="closeWelcomePopup()" style="position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,0.5); border: none; color: #fff; width: 30px; height: 30px; border-radius: 50%; font-size: 16px; cursor: pointer; z-index: 10; display: flex; align-items: center; justify-content: center;">✕</button>
-            
-            <div id="welcomePopupImageContainer" onclick="window.location.href='announcements.html'" style="width: 100%; cursor: pointer; max-height: 450px; overflow: hidden;" title="คลิกเพื่อดูประกาศและกิจกรรมทั้งหมด"></div>
+    <div id="welcomePopupOverlay"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(5px); z-index: 99999; justify-content: center; align-items: center;">
+        <div
+            style="background: #1e293b; border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 16px; width: 90%; max-width: 420px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); color: #fff; position: relative;">
+            <button onclick="closeWelcomePopup()"
+                style="position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,0.5); border: none; color: #fff; width: 30px; height: 30px; border-radius: 50%; font-size: 16px; cursor: pointer; z-index: 10; display: flex; align-items: center; justify-content: center;">✕</button>
 
-            <div style="padding: 12px 16px; background: #0f172a; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.1);">
-                <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #94a3b8; cursor: pointer;">
-                    <input type="checkbox" id="dontShowTodayCheckbox" style="width: 15px; height: 15px; accent-color: #f59e0b; cursor: pointer;">
+            <div id="welcomePopupImageContainer" onclick="window.location.href='announcements.html'"
+                style="width: 100%; cursor: pointer; max-height: 450px; overflow: hidden;"
+                title="คลิกเพื่อดูประกาศและกิจกรรมทั้งหมด"></div>
+
+            <div
+                style="padding: 12px 16px; background: #0f172a; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.1);">
+                <label
+                    style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #94a3b8; cursor: pointer;">
+                    <input type="checkbox" id="dontShowTodayCheckbox"
+                        style="width: 15px; height: 15px; accent-color: #f59e0b; cursor: pointer;">
                     ไม่ต้องแสดงอีกในวันนี้
                 </label>
-                <button onclick="closeWelcomePopup()" style="background: #334155; color: #fff; border: none; padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">ปิดหน้าต่าง</button>
+                <button onclick="closeWelcomePopup()"
+                    style="background: #334155; color: #fff; border: none; padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">ปิดหน้าต่าง</button>
             </div>
         </div>
     </div>
 
     <!-- Announcement Detail Modal -->
-    <div id="announcementDetailModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(5px); z-index: 100000; justify-content: center; align-items: center;">
-        <div style="background: #ffffff; color: #1e293b; border-radius: 16px; width: 92%; max-width: 650px; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);">
-            <div style="background: #0f172a; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;">
-                <h3 id="annDetailTitle" style="font-size: 16px; font-weight: 700; color: #f59e0b; margin: 0;">รายละเอียดประกาศ</h3>
-                <button onclick="closeAnnDetailModal()" style="background: none; border: none; color: #94a3b8; font-size: 24px; cursor: pointer; padding: 0; line-height: 1;">&times;</button>
+    <div id="announcementDetailModal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(5px); z-index: 100000; justify-content: center; align-items: center;">
+        <div
+            style="background: #ffffff; color: #1e293b; border-radius: 16px; width: 92%; max-width: 650px; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);">
+            <div
+                style="background: #0f172a; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;">
+                <h3 id="annDetailTitle" style="font-size: 16px; font-weight: 700; color: #f59e0b; margin: 0;">
+                    รายละเอียดประกาศ</h3>
+                <button onclick="closeAnnDetailModal()"
+                    style="background: none; border: none; color: #94a3b8; font-size: 24px; cursor: pointer; padding: 0; line-height: 1;">&times;</button>
             </div>
-            
-            <div id="annDetailContent" style="padding: 24px; overflow-y: auto; font-family: 'Prompt', sans-serif; font-size: 15px; line-height: 1.6;"></div>
+
+            <div id="annDetailContent"
+                style="padding: 24px; overflow-y: auto; font-family: 'Prompt', sans-serif; font-size: 15px; line-height: 1.6;">
+            </div>
 
             <div style="padding: 12px 20px; background: #f8fafc; border-top: 1px solid #e2e8f0; text-align: right;">
-                <button onclick="closeAnnDetailModal()" style="background: #2563eb; color: #fff; border: none; padding: 8px 20px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;">ปิดหน้าต่าง</button>
+                <button onclick="closeAnnDetailModal()"
+                    style="background: #2563eb; color: #fff; border: none; padding: 8px 20px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;">ปิดหน้าต่าง</button>
             </div>
         </div>
     </div>
 
-<!-- Agency Points Detail Modal -->
-<div id="agencyPointsModal" class="modal-overlay">
-    <div class="modal-box" style="max-width: 450px;">
-        <div class="modal-header" style="border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 12px;">
-            <h3 id="pointsModalTitle" class="modal-title" style="color: #38bdf8;">💎 แต้มสังกัดคงเหลือ</h3>
-            <button class="modal-close-btn" onclick="closeAgencyPointsModal()">&times;</button>
-        </div>
-        <div class="modal-body" style="padding-top: 16px;">
-            <!-- ยอดแต้มเด่นๆ -->
-            <div style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(37, 99, 235, 0.05)); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 14px; padding: 16px; text-align: center; margin-bottom: 16px;">
-                <div style="font-size: 13px; color: #94a3b8; margin-bottom: 4px;">จำนวนแต้มคงเหลือปัจจุบัน</div>
-                <div id="pointsModalCount" style="font-size: 2.2rem; font-weight: 800; color: #38bdf8; font-family: 'Kanit', sans-serif;">0 แต้ม</div>
+    <!-- Agency Points Detail Modal -->
+    <div id="agencyPointsModal" class="modal-overlay">
+        <div class="modal-box" style="max-width: 450px;">
+            <div class="modal-header" style="border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 12px;">
+                <h3 id="pointsModalTitle" class="modal-title" style="color: #38bdf8;">💎 แต้มสังกัดคงเหลือ</h3>
+                <button class="modal-close-btn" onclick="closeAgencyPointsModal()">&times;</button>
             </div>
+            <div class="modal-body" style="padding-top: 16px;">
+                <!-- ยอดแต้มเด่นๆ -->
+                <div
+                    style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(37, 99, 235, 0.05)); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 14px; padding: 16px; text-align: center; margin-bottom: 16px;">
+                    <div style="font-size: 13px; color: #94a3b8; margin-bottom: 4px;">จำนวนแต้มคงเหลือปัจจุบัน</div>
+                    <div id="pointsModalCount"
+                        style="font-size: 2.2rem; font-weight: 800; color: #38bdf8; font-family: 'Kanit', sans-serif;">0
+                        แต้ม</div>
+                </div>
 
-            <!-- ข้อความอธิบายเงื่อนไข/เรตการใช้แต้ม -->
-            <div style="font-size: 13.5px; color: #cbd5e1; line-height: 1.6; margin-bottom: 20px;" id="pointsModalDesc"></div>
+                <!-- ข้อความอธิบายเงื่อนไข/เรตการใช้แต้ม -->
+                <div style="font-size: 13.5px; color: #cbd5e1; line-height: 1.6; margin-bottom: 20px;"
+                    id="pointsModalDesc"></div>
 
-            <!-- ปุ่มทักแอดมินเพื่อขอใช้แต้ม -->
-            <a href="https://line.me/ti/p/IG2mfqJhkb" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: #06c755; color: #ffffff; text-decoration: none; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 14px; box-sizing: border-box;">
-                💬 ติดต่อแอดมินเพื่อใช้แต้ม
-            </a>
+                <!-- ปุ่มทักแอดมินเพื่อขอใช้แต้ม -->
+                <a href="https://line.me/ti/p/IG2mfqJhkb" target="_blank"
+                    style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: #06c755; color: #ffffff; text-decoration: none; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 14px; box-sizing: border-box;">
+                    💬 ติดต่อแอดมินเพื่อใช้แต้ม
+                </a>
+            </div>
         </div>
     </div>
-</div>
 
 </body>
+
 </html>
