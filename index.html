@@ -9,30 +9,7 @@
         href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Prompt:wght@300;400;500;600;700&family=Kanit:wght@400;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <style>
-        /* เพิ่มโค้ดบังคับนี้ไว้ด้านบนสุดในแท็ก <style> ของไฟล์ index.html */
-        .main-podium-column .user-rainbow-text,
-        .lb-table .user-rainbow-text {
-            background: linear-gradient(90deg, #ff007f, #ff7f00, #ffcc00, #00ff7f, #00ccff, #7f00ff, #ff007f) !important;
-            background-size: 300% 100% !important;
-            -webkit-background-clip: text !important;
-            -webkit-text-fill-color: transparent !important;
-            color: transparent !important;
-            font-weight: 800 !important;
-            animation: rainbow-shift 3s linear infinite !important;
-            display: inline-block !important;
-        }
-
-        @keyframes rainbow-shift {
-            0% {
-                background-position: 50% 0%;
-            }
-
-            100% {
-                background-position: 100% 50%;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="seasonal.css">
 </head>
 
 <body>
@@ -151,8 +128,9 @@
                 <div class="bonus-animated-card points-card" onclick="openAgencyPointsModal()" style="cursor: pointer;">
                     <div class="bonus-card-pattern"></div>
                     <span class="bonus-badge"
-                        style="background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #1e40af;">แต้มสังกัด</span>
-                    <div class="bonus-icon-wrapper" style="background: linear-gradient(135deg, #eff6ff, #dbeafe);">
+                        style="background: rgba(56, 189, 248, 0.18); border-color: rgba(125, 211, 252, 0.4); color: #bae6fd;">แต้มสังกัด</span>
+                    <div class="bonus-icon-wrapper"
+                        style="background: rgba(23, 33, 53, 0.85); border-color: rgba(125, 211, 252, 0.25);">
                         <span style="font-size: 22px;">💎</span>
                     </div>
                     <div class="bonus-title">แต้มคงเหลือ</div>
@@ -212,8 +190,9 @@
                 <div class="bonus-animated-card points-card" onclick="openAgencyPointsModal()" style="cursor: pointer;">
                     <div class="bonus-card-pattern"></div>
                     <span class="bonus-badge"
-                        style="background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #1e40af;">แต้มสังกัด</span>
-                    <div class="bonus-icon-wrapper" style="background: linear-gradient(135deg, #eff6ff, #dbeafe);">
+                        style="background: rgba(56, 189, 248, 0.18); border-color: rgba(125, 211, 252, 0.4); color: #bae6fd;">แต้มสังกัด</span>
+                    <div class="bonus-icon-wrapper"
+                        style="background: rgba(23, 33, 53, 0.85); border-color: rgba(125, 211, 252, 0.25);">
                         <span style="font-size: 22px;">💎</span>
                     </div>
                     <div class="bonus-title">แต้มคงเหลือ</div>
@@ -320,18 +299,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="admin.js"></script>
     <script type="module" src="main.js"></script>
-
-    <script>
-        function toggleSidebar() {
-            const sidebar = document.querySelector('.sidebar-left');
-            const backdrop = document.querySelector('.sidebar-backdrop');
-            if (sidebar && backdrop) {
-                sidebar.classList.toggle('active');
-                backdrop.classList.toggle('active');
-            }
-        }
-        window.toggleSidebar = toggleSidebar;
-    </script>
+    <script src="seasonal.js"></script>
 
     <!-- Flash Event Modal -->
     <div id="flashEventModal" class="modal-overlay">

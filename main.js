@@ -1,5 +1,3 @@
-// --- main.js: ควบคุมการทำงานหลักของหน้าเว็บ, ระบบแอดมิน, และ Welcome Popup ---
-
 const SUPABASE_URL = 'https://ngdshyexremewbpnlrae.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_NcBG60jTTDqonaFiD1RwKw_etSq5A2o';
 let supabaseClient = null;
@@ -21,10 +19,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     loadBanners();
     loadExternalLinks();
     loadNoticeBanner();
-    
+
     // 📢 เรียกใช้งานระบบ Welcome Popup และ Sidebar Shortcut ประกาศ
     initWelcomePopup();
-    
+
     // เรียกใช้งานระบบแอดมินที่แยกไปไว้ใน admin.js
     if (window.initAdminModule && supabaseClient) {
         window.initAdminModule(supabaseClient);
@@ -94,7 +92,7 @@ async function initWelcomePopup() {
     }
 }
 
-window.closeWelcomePopup = function() {
+window.closeWelcomePopup = function () {
     const overlay = document.getElementById('welcomePopupOverlay');
     const checkbox = document.getElementById('dontShowTodayCheckbox');
 
@@ -162,6 +160,17 @@ async function loadBanners() {
         }, 4000);
     }
 }
+
+function toggleSidebar() {
+    const sidebar = document.querySelector('.sidebar-left');
+    const backdrop = document.querySelector('.sidebar-backdrop');
+    if (sidebar && backdrop) {
+        sidebar.classList.toggle('active');
+        backdrop.classList.toggle('active');
+    }
+}
+
+window.toggleSidebar = toggleSidebar;
 
 // ================= 🔗 โหลดลิงก์ภายนอก =================
 async function loadExternalLinks() {
