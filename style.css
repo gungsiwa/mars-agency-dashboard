@@ -950,19 +950,24 @@ body {
     transform: scale(1.08);
 }
 
-.site-footer-admin {
-    position: fixed;
-    bottom: 6px;
-    left: 0;
-    width: 100%;
-    text-align: center;
-    z-index: 99;
-    color: var(--text-muted);
-    font-size: 0.65rem;
-    background: rgba(23, 32, 51, 0.92);
-    backdrop-filter: blur(4px);
-    padding: 3px 0;
-    border-top: 1px solid var(--border-color);
+@media (max-width: 768px) {
+
+    html,
+    body {
+        padding-bottom: 76px;
+    }
+
+    .site-footer-admin {
+        order: 4;
+        position: static;
+        width: 100%;
+        text-align: center;
+        background: transparent;
+        backdrop-filter: none;
+        border-top: 1px solid var(--border-color);
+        margin-top: 12px;
+        padding: 12px 8px 6px;
+    }
 }
 
 .admin-trigger-text {
