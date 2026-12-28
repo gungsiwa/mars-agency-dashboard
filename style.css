@@ -954,19 +954,39 @@ body {
 
     html,
     body {
-        padding-bottom: 76px;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 64px;
+    }
+
+    .dashboard-layout {
+        flex: 1 0 auto;
     }
 
     .site-footer-admin {
-        order: 4;
         position: static;
+        order: 4;
         width: 100%;
+        margin-top: auto;
+        padding: 28px 12px 10px;
         text-align: center;
         background: transparent;
         backdrop-filter: none;
-        border-top: 1px solid var(--border-color);
-        margin-top: 12px;
-        padding: 12px 8px 6px;
+        border-top: none;
+        font-size: 0.52rem;
+        line-height: 1.4;
+        color: rgba(148, 163, 184, 0.45);
+        opacity: 0.72;
+    }
+
+    .site-footer-admin .admin-trigger-text {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .site-footer-admin .admin-trigger-text:hover {
+        color: rgba(203, 213, 225, 0.75);
     }
 }
 
