@@ -16,7 +16,7 @@ let agencyPointsData = null;
 function formatDescriptionWithLinks(text) {
     if (!text) return '';
     const urlRegex = /(https?:\/\/[^\s]+)/g;
-    return text.replace(urlRegex, function(url) {
+    return text.replace(urlRegex, function (url) {
         return `<a href="${url}" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; text-decoration: underline; word-break: break-all;">${url}</a>`;
     });
 }
@@ -36,7 +36,7 @@ export function switchTab(tabName, event) {
     currentTab = tabName;
     const buttons = document.querySelectorAll('.tab-btn');
     buttons.forEach(btn => btn.classList.remove('active'));
-    
+
     if (event && event.currentTarget) {
         event.currentTarget.classList.add('active');
     } else {
@@ -154,7 +154,7 @@ async function loadFlashEventData() {
         const res = await fetch(FLASH_SHEET_URL);
         const text = await res.text();
         const data = parseCSV(text);
-        
+
         flashEvents = data.filter(item => (item.is_active || '').toUpperCase() === 'TRUE');
         renderFlashEvents();
     } catch (err) {
@@ -170,9 +170,9 @@ async function loadEventListData() {
         const res = await fetch(EVENT_LIST_SHEET_URL);
         const text = await res.text();
         const data = parseCSV(text);
-        
+
         eventListItems = data.filter(item => (item.is_active || '').toUpperCase() === 'TRUE');
-        
+
         renderEventListBanners();
         renderEventListSidebarShortcuts();
     } catch (err) {
@@ -194,26 +194,14 @@ function renderEventListBanners() {
         const eventId = item.event_id || '';
         const title = item.title || 'กิจกรรม';
         const coverImg = item.cover_image_url || '';
-        const startDate = item.start_date || '';
-        const endDate = item.end_date || '';
-
-        const dateHtml = (startDate && endDate) ? `📅 ${startDate} - ${endDate}` : (startDate ? `📅 เริ่ม: ${startDate}` : '');
+        const fallbackImg = 'https://via.placeholder.com/800x220/1e293b/f59e0b?text=MARS+EVENT';
 
         html += `
         <div id="event-cover-${eventId}" class="event-list-cover-card" style="position: relative; width: 100%; border-radius: 14px; overflow: hidden; margin-bottom: 12px; border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 4px 14px rgba(0,0,0,0.15); cursor: pointer;" onclick="openEventListModal('${eventId}')">
-            ${coverImg 
-                ? `<img src="${coverImg}" alt="${title}" style="width: 100%; height: auto; display: block; object-fit: cover;">` 
+            ${coverImg
+                ? `<img src="${coverImg}" alt="${title}" style="width: 100%; height: auto; display: block; object-fit: cover;" onerror="this.onerror=null; this.src='${fallbackImg}';">`
                 : `<div style="width: 100%; height: 160px; background: #1e293b; display: flex; align-items: center; justify-content: center; color: #f59e0b; font-weight: 600;">${title}</div>`
             }
-            <div style="position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, transparent 100%); padding: 12px 16px; display: flex; justify-content: space-between; align-items: flex-end;">
-                <div>
-                    <h3 style="font-size: 14px; font-weight: 700; color: #ffffff; margin: 0 0 2px 0;">${title}</h3>
-                    ${dateHtml ? `<span style="font-size: 11px; color: #fbbf24; font-weight: 500;">${dateHtml}</span>` : ''}
-                </div>
-                <button type="button" style="background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; border: none; padding: 5px 12px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer;">
-                    ดูรายละเอียด →
-                </button>
-            </div>
         </div>
         `;
     });
@@ -238,7 +226,7 @@ function renderEventListSidebarShortcuts() {
         shortcutBtn.type = "button";
         shortcutBtn.className = "nav-btn event-list-sidebar-shortcut";
         shortcutBtn.innerHTML = `📌 <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${title}</span>`;
-        
+
         shortcutBtn.onclick = () => {
             openEventListModal(eventId);
             if (typeof window.toggleSidebar === 'function') {
@@ -250,7 +238,7 @@ function renderEventListSidebarShortcuts() {
     });
 }
 
-window.openEventListModal = function(eventId) {
+window.openEventListModal = function (eventId) {
     const item = eventListItems.find(e => e.event_id === eventId);
     if (!item) return;
 
@@ -259,7 +247,7 @@ window.openEventListModal = function(eventId) {
 
     const titleEl = modal.querySelector('.modal-title');
     const descEl = modal.querySelector('.modal-description');
-    
+
     if (titleEl) titleEl.innerText = item.title || 'รายละเอียดกิจกรรม';
     if (descEl) {
         let contentHtml = '';
@@ -298,9 +286,9 @@ function renderFlashEvents() {
         const endDate = event.end_date || '';
         const eventId = event.event_id || '';
         const shortDesc = event.description || 'คลิกเพื่อดูรายละเอียดเพิ่มเติม...';
-        
-        const dateDisplayHtml = (startDate && endDate) 
-            ? `<div class="flash-event-date"><i class="far fa-calendar-alt"></i> ระยะเวลา: ${startDate} - ${endDate}</div>` 
+
+        const dateDisplayHtml = (startDate && endDate)
+            ? `<div class="flash-event-date"><i class="far fa-calendar-alt"></i> ระยะเวลา: ${startDate} - ${endDate}</div>`
             : (startDate ? `<div class="flash-event-date"><i class="far fa-calendar-alt"></i> เริ่ม: ${startDate}</div>` : '');
 
         html += `
@@ -323,7 +311,7 @@ function renderFlashEvents() {
     flashContainer.innerHTML = html;
 }
 
-window.openFlashEventModal = function(eventId) {
+window.openFlashEventModal = function (eventId) {
     const event = flashEvents.find(e => e.event_id === eventId);
     if (!event) return;
 
@@ -332,7 +320,7 @@ window.openFlashEventModal = function(eventId) {
 
     const titleEl = modal.querySelector('.modal-title');
     const descEl = modal.querySelector('.modal-description');
-    
+
     if (titleEl) titleEl.innerText = event.title || 'รายละเอียด Flash Event';
     if (descEl) {
         let contentHtml = '';
@@ -349,7 +337,7 @@ window.openFlashEventModal = function(eventId) {
     modal.classList.add('active');
 };
 
-window.closeFlashEventModal = function() {
+window.closeFlashEventModal = function () {
     const modal = document.getElementById("flashEventModal");
     if (modal) {
         modal.classList.remove('active');
@@ -377,7 +365,7 @@ function parseDateStrToDate(dateStr) {
 function parseDateTimeToObj(item) {
     let datePart = item.Date || item.DateTime || '';
     let timePart = item.Time || '00:00';
-    
+
     const d = parseDateStrToDate(datePart);
     if (!d) return new Date(0);
 
@@ -388,7 +376,7 @@ function parseDateTimeToObj(item) {
     return d;
 }
 
-window.copyToClipboard = function(text) {
+window.copyToClipboard = function (text) {
     if (!text || text === '-' || text === '?') return;
     navigator.clipboard.writeText(text).then(() => {
         alert('คัดลอก ID เรียบร้อยแล้ว: ' + text);
@@ -531,7 +519,7 @@ function filterCards() {
         const bigoId = (item.BigoID || '').toLowerCase();
         const activity = (item.ActivityName || '').toLowerCase();
         const opponentName = (item.OpponentName || '').toLowerCase();
-        
+
         return !keyword || name.includes(keyword) || bigoId.includes(keyword) || activity.includes(keyword) || opponentName.includes(keyword);
     });
 
@@ -546,7 +534,7 @@ async function loadAgencyPointsData() {
         const res = await fetch(AGENCY_POINTS_SHEET_URL);
         const text = await res.text();
         const data = parseCSV(text);
-        
+
         if (data && data.length > 0) {
             agencyPointsData = data[0]; // ดึงข้อมูลแถวแรก
             renderAgencyPoints();
@@ -560,7 +548,7 @@ function renderAgencyPoints() {
     if (!agencyPointsData) return;
 
     const pointsVal = agencyPointsData.points || '0';
-    
+
     // อัปเดตตัวเลขแต้มลงคลาส .agency-points-value บนการ์ด
     const pointsElements = document.querySelectorAll('.agency-points-value');
     pointsElements.forEach(el => {
@@ -569,7 +557,7 @@ function renderAgencyPoints() {
 }
 
 // ฟังก์ชันเปิด Modal แสดงรายละเอียดแต้มสังกัด (แก้ไขตัวแปร let contentHtml เรียบร้อย)
-window.openAgencyPointsModal = function() {
+window.openAgencyPointsModal = function () {
     if (!agencyPointsData) return;
 
     const modal = document.getElementById("agencyPointsModal");
@@ -589,7 +577,7 @@ window.openAgencyPointsModal = function() {
     modal.classList.add('active');
 };
 
-window.closeAgencyPointsModal = function() {
+window.closeAgencyPointsModal = function () {
     const modal = document.getElementById("agencyPointsModal");
     if (modal) {
         modal.classList.remove('active');

@@ -108,10 +108,51 @@ window.closeWelcomePopup = function () {
 };
 
 // ================= 🖼️ โหลดแบนเนอร์ภาพสไลด์ =================
+let bannerSlideTimer = null;
+
+function ensureBannerLightbox() {
+    if (document.getElementById('banner-lightbox')) return;
+
+    const lightboxHtml = `
+        <div id="banner-lightbox" onclick="if(event.target===this) closeBannerLightbox()" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.88); z-index:100005; justify-content:center; align-items:center; padding:16px; box-sizing:border-box;">
+            <button type="button" onclick="closeBannerLightbox()" aria-label="ปิดรูปภาพ" style="position:absolute; top:20px; right:20px; background:rgba(255,255,255,0.2); color:#fff; border:none; width:40px; height:40px; border-radius:50%; font-size:22px; cursor:pointer; z-index:100006; display:flex; justify-content:center; align-items:center;">&times;</button>
+            <img id="banner-lightbox-img" alt="Banner Preview" style="max-width:95vw; max-height:90vh; border-radius:10px; object-fit:contain; box-shadow:0 20px 50px rgba(0,0,0,0.6);">
+        </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', lightboxHtml);
+}
+
+window.openBannerLightbox = function (url) {
+    if (!url) return;
+    ensureBannerLightbox();
+    const lightbox = document.getElementById('banner-lightbox');
+    const img = document.getElementById('banner-lightbox-img');
+    if (lightbox && img) {
+        img.src = url;
+        lightbox.style.display = 'flex';
+        if (bannerSlideTimer) {
+            clearInterval(bannerSlideTimer);
+            bannerSlideTimer = null;
+        }
+    }
+};
+
+window.closeBannerLightbox = function () {
+    const lightbox = document.getElementById('banner-lightbox');
+    if (lightbox) {
+        lightbox.style.display = 'none';
+    }
+    if (typeof window.__restartBannerSlideTimer === 'function') {
+        window.__restartBannerSlideTimer();
+    }
+};
+
 async function loadBanners() {
     const track = document.getElementById('bannerSliderTrack');
     const dotsContainer = document.getElementById('bannerDots');
     if (!track) return;
+
+    ensureBannerLightbox();
 
     let banners = [{ image_url: 'herobanner.jpg', link_url: '' }];
 
@@ -127,12 +168,49 @@ async function loadBanners() {
     track.innerHTML = '';
     if (dotsContainer) dotsContainer.innerHTML = '';
 
+    let currentIdx = 0;
+
+    const applySlide = (idx) => {
+        currentIdx = (idx + banners.length) % banners.length;
+        track.style.transform = `translateX(-${currentIdx * 100}%)`;
+        if (dotsContainer) {
+            Array.from(dotsContainer.children).forEach((d, i) => {
+                d.style.background = i === currentIdx ? 'var(--gold-accent)' : 'rgba(255,255,255,0.4)';
+            });
+        }
+    };
+
+    const startTimer = () => {
+        if (bannerSlideTimer) clearInterval(bannerSlideTimer);
+        if (banners.length > 1) {
+            bannerSlideTimer = setInterval(() => {
+                applySlide(currentIdx + 1);
+            }, 4000);
+        }
+    };
+
+    window.__restartBannerSlideTimer = startTimer;
+
     banners.forEach((banner, idx) => {
+        const imgUrl = banner.image_url || '';
+        const fallbackUrl = 'https://via.placeholder.com/800x160/1e293b/f59e0b?text=MARS+BANNER';
         const slide = document.createElement('div');
         slide.style.minWidth = '100%';
         slide.style.height = '100%';
         slide.style.position = 'relative';
-        slide.innerHTML = `<img src="${banner.image_url}" alt="Banner" style="width:100%; height:100%; object-fit:contain;" onerror="this.src='https://via.placeholder.com/800x160/1e293b/f59e0b?text=MARS+BANNER';">`;
+        slide.style.cursor = 'zoom-in';
+
+        const img = document.createElement('img');
+        img.src = imgUrl || fallbackUrl;
+        img.alt = `Banner ${idx + 1}`;
+        img.style.width = '100%';
+        img.style.height = '100%';
+        img.style.objectFit = 'contain';
+        img.onerror = () => {
+            img.src = fallbackUrl;
+        };
+        slide.onclick = () => window.openBannerLightbox(img.currentSrc || imgUrl || fallbackUrl);
+        slide.appendChild(img);
         track.appendChild(slide);
 
         if (dotsContainer) {
@@ -142,23 +220,17 @@ async function loadBanners() {
             dot.style.borderRadius = '50%';
             dot.style.background = idx === 0 ? 'var(--gold-accent)' : 'rgba(255,255,255,0.4)';
             dot.style.cursor = 'pointer';
+            dot.onclick = (e) => {
+                e.stopPropagation();
+                applySlide(idx);
+                startTimer();
+            };
             dotsContainer.appendChild(dot);
         }
     });
 
-    if (banners.length > 1) {
-        let currentIdx = 0;
-        track.style.transition = 'transform 0.5s ease-in-out';
-        setInterval(() => {
-            currentIdx = (currentIdx + 1) % banners.length;
-            track.style.transform = `translateX(-${currentIdx * 100}%)`;
-            if (dotsContainer) {
-                Array.from(dotsContainer.children).forEach((d, i) => {
-                    d.style.background = i === currentIdx ? 'var(--gold-accent)' : 'rgba(255,255,255,0.4)';
-                });
-            }
-        }, 4000);
-    }
+    track.style.transition = 'transform 0.5s ease-in-out';
+    startTimer();
 }
 
 function toggleSidebar() {
