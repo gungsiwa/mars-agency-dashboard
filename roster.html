@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บุคลากรสังกัด MARS AGENCY</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Prompt:wght@300;400;500;600;700&family=Kanit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="seasonal.css">
+    <style>
+        .roster-page {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 10px 80px;
+        }
+
+        .roster-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .back-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #24324a;
+            border: 1px solid var(--border-color);
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .back-home-btn:hover {
+            background: #2d3d59;
+            color: #fff;
+            border-color: #60a5fa;
+        }
+
+        .roster-heading h1 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #bfdbfe;
+            margin: 0;
+        }
+
+        .roster-heading p {
+            font-size: 11.5px;
+            color: #cbd5e1;
+            margin: 2px 0 0;
+        }
+
+        .roster-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .stat-box {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 12px;
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: #7dd3fc;
+            line-height: 1.2;
+        }
+
+        .stat-box.leader .stat-value {
+            color: #fde047;
+        }
+
+        .stat-box.admin .stat-value {
+            color: #86efac;
+        }
+
+        .stat-box.vj .stat-value {
+            color: #60a5fa;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #dbeafe;
+            margin-top: 2px;
+        }
+
+        .roster-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .roster-filter-tabs {
+            display: flex;
+            gap: 4px;
+            background: #24324a;
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .roster-filter-btn {
+            background: transparent;
+            border: none;
+            color: #e2e8f0;
+            padding: 6px 12px;
+            font-size: 11.5px;
+            font-weight: 500;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .roster-filter-btn.active {
+            background: #3b82f6;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .roster-section {
+            margin-bottom: 18px;
+        }
+
+        .roster-section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #f8fafc;
+            margin: 0 0 10px 0;
+            padding-left: 8px;
+            border-left: 3px solid #60a5fa;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .roster-section-title.leader-title {
+            border-left-color: #fbbf24;
+            color: #fde047;
+        }
+
+        .roster-section-title.admin-title {
+            border-left-color: #22c55e;
+            color: #86efac;
+        }
+
+        .roster-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .member-card {
+            background: rgba(23, 33, 53, 0.96);
+            border: 1px solid var(--panel-border);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .member-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(96, 165, 250, 0.55);
+        }
+
+        .member-card.role-leader {
+            border-color: rgba(251, 191, 36, 0.5);
+        }
+
+        .member-card.role-admin {
+            border-color: rgba(34, 197, 94, 0.45);
+        }
+
+        .member-bio-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            background: #0f172a;
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+
+        .member-bio-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            display: block;
+            transition: transform 0.25s ease;
+        }
+
+        .member-bio-media:hover img {
+            transform: scale(1.03);
+        }
+
+        .role-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 700;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #f8fafc;
+            backdrop-filter: blur(4px);
+        }
+
+        .role-leader .role-badge {
+            color: #fde047;
+            border-color: rgba(251, 191, 36, 0.6);
+        }
+
+        .role-admin .role-badge {
+            color: #86efac;
+            border-color: rgba(34, 197, 94, 0.6);
+        }
+
+        .member-info {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1;
+        }
+
+        .member-name {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .member-position {
+            font-size: 11px;
+            color: #cbd5e1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .member-id-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 7px;
+            padding: 4px 8px;
+            font-size: 11px;
+            color: #bae6fd;
+        }
+
+        .member-copy-btn {
+            background: none;
+            border: none;
+            color: #e2e8f0;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 0 2px;
+        }
+
+        .member-action-btn {
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            width: 100%;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: #fff;
+            text-decoration: none;
+            padding: 7px 10px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            font-weight: 600;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .member-action-btn:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        .roster-empty {
+            text-align: center;
+            color: #cbd5e1;
+            padding: 36px 16px;
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 14px;
+            font-size: 13px;
+        }
+
+        /* Lightbox */
+        .bio-lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .bio-lightbox.active {
+            display: flex;
+        }
+
+        .bio-lightbox-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bio-lightbox-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            max-width: 95vw;
+            max-height: 92vh;
+        }
+
+        .bio-lightbox-content img {
+            max-width: 92vw;
+            max-height: 82vh;
+            border-radius: 10px;
+            object-fit: contain;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .bio-lightbox-caption {
+            color: #f8fafc;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        @media (max-width: 1024px) {
+            .roster-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .roster-stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .roster-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+
+            .member-info {
+                padding: 8px;
+            }
+
+            .member-name {
+                font-size: 12.5px;
+            }
+
+            .member-action-btn {
+                font-size: 10.5px;
+                padding: 6px 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="space-bg"></div>
+    <div class="stars-container"></div>
+
+    <div class="roster-page">
+        <div class="roster-topbar">
+            <div class="roster-heading">
+                <h1>👥 บุคลากรสังกัด MARS AGENCY</h1>
+                <p>รายชื่อผู้บริหาร แอดมิน และเหล่า VJ ในสังกัด (แตะที่รูปเพื่อขยายดูหน้า Bio ได้)</p>
+            </div>
+            <a href="index.html" class="back-home-btn">← กลับหน้าหลัก</a>
+        </div>
+
+        <div class="roster-stats-grid">
+            <div class="stat-box">
+                <div class="stat-value" id="statTotal">0</div>
+                <div class="stat-label">ทั้งหมด</div>
+            </div>
+            <div class="stat-box leader">
+                <div class="stat-value" id="statLeader">0</div>
+                <div class="stat-label">ผู้บริหาร</div>
+            </div>
+            <div class="stat-box admin">
+                <div class="stat-value" id="statAdmin">0</div>
+                <div class="stat-label">แอดมิน</div>
+            </div>
+            <div class="stat-box vj">
+                <div class="stat-value" id="statVj">0</div>
+                <div class="stat-label">VJ ในสังกัด</div>
+            </div>
+        </div>
+
+        <div class="roster-controls">
+            <div class="roster-filter-tabs">
+                <button type="button" class="roster-filter-btn active" data-filter="ALL">ทั้งหมด</button>
+                <button type="button" class="roster-filter-btn" data-filter="LEADER">ผู้บริหาร</button>
+                <button type="button" class="roster-filter-btn" data-filter="ADMIN">แอดมิน</button>
+                <button type="button" class="roster-filter-btn" data-filter="VJ">VJ</button>
+            </div>
+            <div class="search-box" style="min-width: 220px;">
+                <input type="text" id="rosterSearchInput" placeholder="🔍 ค้นหาชื่อ, ตำแหน่ง หรือ Bigo ID..."
+                    autocomplete="off">
+            </div>
+        </div>
+
+        <div id="rosterContent">
+            <div class="roster-empty">กำลังโหลดรายชื่อบุคลากร... ⏳</div>
+        </div>
+    </div>
+
+    <!-- Lightbox ขยายรูปหน้า Bio -->
+    <div id="bioLightbox" class="bio-lightbox" onclick="if(event.target === this) closeBioLightbox()">
+        <button type="button" class="bio-lightbox-close" onclick="closeBioLightbox()" aria-label="ปิด">&times;</button>
+        <div class="bio-lightbox-content">
+            <img id="bioLightboxImg" src="" alt="Bio Preview">
+            <div id="bioLightboxCaption" class="bio-lightbox-caption"></div>
+        </div>
+    </div>
+
+    <a href="https://line.me/ti/p/IG2mfqJhkb" target="_blank" class="floating-line-btn">
+        💬 ติดต่อแอดมิน
+    </a>
+
+    <script src="roster.js"></script>
+    <script src="seasonal.js"></script>
+</body>
+
+</html>
